@@ -22,21 +22,21 @@ export default async function Home() {
   const posts = getPosts();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 transition-colors dark:bg-[#090b10] dark:text-slate-100">
+    <div className="min-h-screen bg-white text-slate-800">
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         
         {/* Profile Header (Minimal & Clean) */}
-        <div className="flex items-center gap-4 sm:gap-5 mb-8 pb-6 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="flex items-center gap-4 sm:gap-5 mb-8 pb-6 border-b border-slate-200/80">
           <img
             src="https://github.com/jrKitt.png"
             alt="Kittichai Raksawong (jrKitt)"
-            className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-2 border-slate-200 bg-slate-100 object-cover dark:border-slate-800 dark:bg-slate-900 shrink-0"
+            className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-2 border-slate-200 bg-slate-100 object-cover shrink-0"
           />
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
               Kittichai Raksawong
             </h1>
-            <p className="font-mono text-sm font-semibold text-sky-600 dark:text-sky-400">
+            <p className="font-mono text-sm font-semibold text-sky-600">
               @jrKitt
             </p>
           </div>
@@ -48,8 +48,8 @@ export default async function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-slate-200/60 py-8 px-4 dark:border-slate-800/60 text-center">
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+      <footer className="mt-16 border-t border-slate-200/60 py-8 px-4 text-center">
+        <p className="text-xs text-slate-500">
           © 2026 Kittichai Raksawong (jrKitt)
         </p>
       </footer>

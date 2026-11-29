@@ -18,18 +18,11 @@ export default function BlogList({ initialPosts = [] }: BlogListProps) {
         return res.json();
       })
       .then((data: BlogPost[]) => {
-        try {
-          const localDrafts = localStorage.getItem("jrkitt_published_posts");
-          if (localDrafts) {
-            const parsed: BlogPost[] = JSON.parse(localDrafts);
-            const map = new Map<string, BlogPost>();
-            data.forEach((p) => map.set(p.id, p));
-            parsed.forEach((p) => map.set(p.id, p));
-            setPosts(Array.from(map.values()));
-            return;
-          }
-        } catch (_) {}
         setPosts(data);
+        // keep localStorage in sync with server truth
+        try {
+          localStorage.setItem("jrkitt_published_posts", JSON.stringify(data));
+        } catch (_) {}
       })
       .catch(() => {
         fetch("/blog.json")
@@ -55,15 +48,15 @@ export default function BlogList({ initialPosts = [] }: BlogListProps) {
           className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-sm sm:text-base"
         >
           <div className="flex items-baseline gap-2.5 min-w-0">
-            <span className="text-sky-500 dark:text-sky-400 select-none text-base">•</span>
+            <span className="text-sky-500 select-none text-base">•</span>
             <Link
               href={`/blog/${post.id}`}
-              className="font-medium text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400 hover:underline underline-offset-4 transition"
+              className="font-medium text-slate-800 hover:text-sky-600 hover:underline underline-offset-4 transition"
             >
               {post.title}
             </Link>
           </div>
-          <span className="text-xs text-slate-400 dark:text-slate-500 font-mono shrink-0 pl-5 sm:pl-3">
+          <span className="text-xs text-slate-400 font-mono shrink-0 pl-5 sm:pl-3">
             {post.date}
           </span>
         </li>

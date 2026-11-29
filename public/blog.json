@@ -1,31 +1,5 @@
 [
-  {
-    "id": "asdas",
-    "title": "กฟกฟ",
-    "date": "29 พ.ย. 2569",
-    "category": "Web Development",
-    "tags": [
-      "Next.js",
-      "Dev"
-    ],
-    "readingTime": "1 นาที",
-    "excerpt": "das",
-    "content": "dassadsadsa",
-    "image": "asd"
-  },
-  {
-    "id": "ทดสอบ",
-    "title": "ทดสอบ",
-    "date": "29 พ.ย. 2569",
-    "category": "Web Development",
-    "tags": [
-      "Next.js",
-      "Dev"
-    ],
-    "readingTime": "1 นาที",
-    "excerpt": "ฟหกกฟหกฟหกหกฟห...",
-    "content": "ฟหกกฟหกฟหกหกฟห"
-  },
+
   {
     "id": "hackathon-experience",
     "title": "ไปแข่งHackathonมาเว้ยอือ (ประสบการณ์ Hackathon ครั้งแรก)",

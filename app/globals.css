@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (.dark &, .dark&);
-
 @font-face {
   font-family: "Lomaputta";
   src: url("/fonts/Lomaputta.ttf") format("truetype");
@@ -19,21 +17,12 @@
 }
 
 :root {
-  --background: #f8fafc;
+  --background: #ffffff;
   --foreground: #0f172a;
   --card-bg: #ffffff;
   --card-border: #e2e8f0;
   --accent: #0284c7;
   --accent-light: #e0f2fe;
-}
-
-html.dark {
-  --background: #090b10;
-  --foreground: #f1f5f9;
-  --card-bg: #11151f;
-  --card-border: #1e2638;
-  --accent: #38bdf8;
-  --accent-light: #082f49;
 }
 
 @theme inline {
@@ -45,6 +34,7 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
@@ -53,7 +43,6 @@ body {
   color: var(--foreground);
   font-family: "Lomaputta", var(--font-display), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a {
@@ -72,14 +61,8 @@ a {
   background: #cbd5e1;
   border-radius: 9999px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: #242f44;
-}
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
 }
 
 /* Markdown prose typography */
@@ -124,14 +107,11 @@ a {
 }
 
 .prose-custom blockquote {
-  border-left: 3px solid #38bdf8;
+  border-left: 3px solid #0284c7;
   padding-left: 1rem;
   margin: 1.5rem 0;
   color: #64748b;
   font-style: italic;
-}
-.dark .prose-custom blockquote {
-  color: #94a3b8;
 }
 
 .prose-custom code:not(pre code) {
@@ -142,10 +122,6 @@ a {
   background-color: rgba(2, 132, 199, 0.1);
   color: #0284c7;
 }
-.dark .prose-custom code:not(pre code) {
-  background-color: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-}
 
 .prose-custom pre {
   margin: 1.5rem 0;
@@ -154,9 +130,9 @@ a {
   overflow-x: auto;
   font-family: var(--font-mono), monospace;
   font-size: 0.875rem;
-  background-color: #0d1117;
-  color: #e6edf3;
-  border: 1px solid #30363d;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
 }
 
 .prose-custom img {

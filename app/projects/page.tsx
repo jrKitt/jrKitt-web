@@ -20,14 +20,14 @@ export default function ProjectsPage() {
   const projects = getProjects();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 transition-colors dark:bg-[#090b10] dark:text-slate-100">
+    <div className="min-h-screen bg-white text-slate-800">
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         
         {/* Navigation Breadcrumb */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-slate-300 hover:text-slate-900"
           >
             <FiArrowLeft className="h-3.5 w-3.5" />
             <span>กลับหน้าแรก</span>
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <li key={project.id} className="group">
               <div className="flex items-baseline gap-2.5">
-                <span className="text-sky-500 dark:text-sky-400 select-none text-base">•</span>
+                <span className="text-sky-500 select-none text-base">•</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-baseline gap-2">
                     {project.link ? (
@@ -47,7 +47,7 @@ export default function ProjectsPage() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-base text-slate-900 hover:text-sky-600 dark:text-white dark:hover:text-sky-400 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
+                        className="font-bold text-base text-slate-900 hover:text-sky-600 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
                       >
                         <span>{project.title}</span>
                         <FiExternalLink className="h-3.5 w-3.5 opacity-60" />
@@ -57,33 +57,33 @@ export default function ProjectsPage() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-base text-slate-900 hover:text-sky-600 dark:text-white dark:hover:text-sky-400 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
+                        className="font-bold text-base text-slate-900 hover:text-sky-600 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
                       >
                         <span>{project.title}</span>
                         <FiGithub className="h-3.5 w-3.5 opacity-60" />
                       </a>
                     ) : (
-                      <span className="font-bold text-base text-slate-900 dark:text-white">
+                      <span className="font-bold text-base text-slate-900">
                         {project.title}
                       </span>
                     )}
 
                     {project.category && (
-                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                      <span className="text-[11px] font-mono text-slate-400">
                         ({project.category})
                       </span>
                     )}
                   </div>
 
                   {project.description && (
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {project.description}
                     </p>
                   )}
 
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                     {project.tags && project.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                      <div className="flex flex-wrap gap-1 font-mono text-[10px] text-slate-400">
                         {project.tags.map((tag) => (
                           <span key={tag}>#{tag}</span>
                         ))}
@@ -95,7 +95,7 @@ export default function ProjectsPage() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400 inline-flex items-center gap-1"
+                        className="font-mono text-[11px] text-sky-600 hover:underline inline-flex items-center gap-1"
                       >
                         <FiGithub className="h-3 w-3" />
                         <span>Source</span>
@@ -111,8 +111,8 @@ export default function ProjectsPage() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-slate-200/60 py-8 px-4 dark:border-slate-800/60 text-center">
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+      <footer className="mt-16 border-t border-slate-200/60 py-8 px-4 text-center">
+        <p className="text-xs text-slate-500">
           © 2026 Kittichai Raksawong (jrKitt)
         </p>
       </footer>

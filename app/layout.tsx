@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
-import { ThemeProvider } from "../components/ThemeProvider";
 import "./globals.css";
 
 const lomaputta = localFont({
@@ -39,22 +38,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" suppressHydrationWarning>
+    <html lang="th">
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var p=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&p)){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()`,
+            __html: `(function(){try{localStorage.removeItem("theme");document.documentElement.classList.remove("dark")}catch(e){}})()`,
           }}
         />
       </head>
       <body
-        className={`${lomaputta.variable} ${monoFont.variable} antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:selection:text-sky-200`}
+        className={`${lomaputta.variable} ${monoFont.variable} antialiased selection:bg-sky-500/20 selection:text-sky-900 bg-white text-slate-800`}
         style={{ fontFamily: "var(--font-lomaputta), 'Lomaputta', sans-serif" }}
       >
-        <ThemeProvider>
-          <Navbar />
-          {children}
-        </ThemeProvider>
+        <Navbar />
+        {children}
       </body>
     </html>
   );

@@ -287,6 +287,34 @@ function WriteStudioContent() {
     try {
       const res = await fetch(`/api/posts?id=${postId}`, { method: "DELETE" });
       if (res.ok) {
+        // Also update local storage
+        try {
+          const local = localStorage.getItem("jrkitt_published_posts");
+          if (local) {
+            const list: BlogPost[] = JSON.parse(local);
+            const filtered = list.filter((p) => p.id !== postId);
+            localStorage.setItem("jrkitt_published_posts", JSON.stringify(filtered));
+          }
+        } catch (_) {}
+
+        // If github token exists, sync delete to GitHub too
+        if (githubToken) {
+          const remaining = existingPosts.filter((p) => p.id !== postId);
+          try {
+            await fetch("/api/github-sync", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                token: githubToken,
+                owner: githubOwner,
+                repo: githubRepo,
+                content: remaining,
+                message: `chore(blog): Delete post ${postId}`,
+              }),
+            });
+          } catch (_) {}
+        }
+
         setStatusMessage({ type: "success", text: "ลบบทความเรียบร้อยแล้ว" });
         loadPosts();
         if (id === postId) {
@@ -312,24 +340,24 @@ function WriteStudioContent() {
   // If not authenticated, render PIN entry modal
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#090b10] px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+      <div className="min-h-screen flex items-center justify-center bg-white px-4 py-12">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
           <div className="flex justify-center mb-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-sky-50 text-sky-600 dark:border-slate-800 dark:bg-sky-950/40 dark:text-sky-400">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-sky-50 text-sky-600">
               <FiLock className="h-6 w-6" />
             </div>
           </div>
 
-          <h1 className="text-center text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-center text-xl font-bold text-slate-900">
             jrKitt Blog Studio
           </h1>
-          <p className="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-center text-xs text-slate-500">
             ระบบเขียนและจัดการบล็อกส่วนตัว เขียนได้ทุกที่ทุกเวลา
           </p>
 
           <form onSubmit={handleUnlock} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 รหัสผ่านสำหรับเขียน (Studio PIN)
               </label>
               <input
@@ -338,12 +366,12 @@ function WriteStudioContent() {
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="ป้อน PIN หรือรหัสผ่าน..."
                 autoFocus
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
               />
             </div>
 
             {pinError && (
-              <div className="flex items-center gap-2 rounded-lg bg-rose-50 p-2.5 text-xs text-rose-600 dark:bg-rose-950/30 dark:text-rose-400">
+              <div className="flex items-center gap-2 rounded-lg bg-rose-50 p-2.5 text-xs text-rose-600">
                 <FiAlertCircle className="h-4 w-4 shrink-0" />
                 <span>{pinError}</span>
               </div>
@@ -351,14 +379,14 @@ function WriteStudioContent() {
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 cursor-pointer"
             >
               <FiUnlock className="h-4 w-4" />
               <span>เข้าสู่ระบบเขียนบล็อก</span>
             </button>
 
             <div className="pt-2 text-center">
-              <Link href="/" className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+              <Link href="/" className="text-xs text-slate-500 hover:text-slate-800">
                 ← กลับหน้าหลัก
               </Link>
             </div>
@@ -369,9 +397,9 @@ function WriteStudioContent() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-[#090b10] dark:text-slate-100 pb-24">
+    <div className="min-h-screen bg-white text-slate-800 pb-24">
       {/* Top Bar Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-[#090b10]/90">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
