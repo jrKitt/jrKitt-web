@@ -1,6 +1,22 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (.dark &, .dark&);
+
+@font-face {
+  font-family: "Lomaputta";
+  src: url("/fonts/Lomaputta.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lomaputta";
+  src: url("/fonts/Lomaputta-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --background: #f8fafc;
@@ -8,6 +24,7 @@
   --card-bg: #ffffff;
   --card-border: #e2e8f0;
   --accent: #0284c7;
+  --accent-light: #e0f2fe;
 }
 
 html.dark {
@@ -16,12 +33,13 @@ html.dark {
   --card-bg: #11151f;
   --card-border: #1e2638;
   --accent: #38bdf8;
+  --accent-light: #082f49;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-display);
+  --font-sans: "Lomaputta", var(--font-display), "Segoe UI", -apple-system, sans-serif;
   --font-mono: var(--font-mono);
 }
 
@@ -33,7 +51,7 @@ body {
   min-height: 100vh;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-display), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Lomaputta", var(--font-display), "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -62,4 +80,87 @@ a {
 }
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #38bdf8;
+}
+
+/* Markdown prose typography */
+.prose-custom {
+  font-family: "Lomaputta", sans-serif;
+  line-height: 1.85;
+}
+
+.prose-custom p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-custom h1, 
+.prose-custom h2, 
+.prose-custom h3, 
+.prose-custom h4 {
+  font-weight: 700;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
+}
+
+.prose-custom h1 { font-size: 1.875rem; }
+.prose-custom h2 { font-size: 1.5rem; }
+.prose-custom h3 { font-size: 1.25rem; }
+
+.prose-custom ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose-custom ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose-custom li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-custom blockquote {
+  border-left: 3px solid #38bdf8;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: #64748b;
+  font-style: italic;
+}
+.dark .prose-custom blockquote {
+  color: #94a3b8;
+}
+
+.prose-custom code:not(pre code) {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.25rem;
+  background-color: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+}
+.dark .prose-custom code:not(pre code) {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.prose-custom pre {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  background-color: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+}
+
+.prose-custom img {
+  border-radius: 0.75rem;
+  margin: 1.5rem auto;
+  max-width: 100%;
 }

@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Prompt } from "next/font/google";
+import localFont from "next/font/local";
+import { JetBrains_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
 import { ThemeProvider } from "../components/ThemeProvider";
 import "./globals.css";
 
-const displayFont = Prompt({
-  variable: "--font-display",
-  subsets: ["latin", "thai"],
-  weight: ["300", "400", "500", "600", "700"],
+const lomaputta = localFont({
+  src: [
+    {
+      path: "../public/fonts/Lomaputta.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Lomaputta-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-lomaputta",
+  display: "swap",
 });
 
 const monoFont = JetBrains_Mono({
@@ -16,9 +28,9 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kittichai Raksawong | Full Stack Developer",
+  title: "Kittichai Raksawong | jrKitt",
   description:
-    "Junior Full Stack Developer portfolio featuring selected projects, tech stack, and contact links.",
+    "Personal website & blog by Kittichai Raksawong (@jrKitt) - Full Stack Developer.",
 };
 
 export default function RootLayout({
@@ -27,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="th" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -35,7 +47,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${displayFont.variable} ${monoFont.variable} antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:selection:text-sky-200`}>
+      <body
+        className={`${lomaputta.variable} ${monoFont.variable} antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:selection:text-sky-200`}
+        style={{ fontFamily: "var(--font-lomaputta), 'Lomaputta', sans-serif" }}
+      >
         <ThemeProvider>
           <Navbar />
           {children}

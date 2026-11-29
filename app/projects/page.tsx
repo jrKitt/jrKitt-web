@@ -1,317 +1,119 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import fs from "fs";
+import path from "path";
 import Link from "next/link";
-import { 
-  FiFolder, 
-  FiExternalLink, 
-  FiGithub, 
-  FiSearch, 
-  FiActivity, 
-  FiServer, 
-  FiArrowLeft,
-  FiCode
-} from "react-icons/fi";
+import { FiArrowLeft, FiExternalLink, FiGithub } from "react-icons/fi";
 import { Project } from "../../lib/projects";
 
+function getProjects(): Project[] {
+  try {
+    const filePath = path.join(process.cwd(), "public", "project.json");
+    if (fs.existsSync(filePath)) {
+      return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    }
+  } catch (err) {
+    console.error("Failed to load project.json:", err);
+  }
+  return [];
+}
+
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
-  useEffect(() => {
-    fetch("/project.json")
-      .then((res) => res.json())
-      .then((data: Project[]) => {
-        setProjects(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Failed to load project.json", err);
-        setLoading(false);
-      });
-  }, []);
-
-  const rawCategories = Array.from(
-    new Set(projects.map((p) => p.category).filter((c): c is string => Boolean(c)))
-  );
-  const categories: string[] = ["All", ...rawCategories];
-
-  const filteredProjects = projects.filter((project) => {
-    const matchesCategory = selectedCategory === "All" || project.category === selectedCategory;
-    const query = searchQuery.toLowerCase().trim();
-    const matchesSearch = 
-      query === "" ||
-      project.title.toLowerCase().includes(query) ||
-      project.description.toLowerCase().includes(query) ||
-      project.tags.some((t) => t.toLowerCase().includes(query));
-    return matchesCategory && matchesSearch;
-  });
+  const projects = getProjects();
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 text-slate-800 transition-colors dark:bg-[#090b10] dark:text-slate-200">
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <div className="min-h-screen bg-slate-50 text-slate-800 transition-colors dark:bg-[#090b10] dark:text-slate-100">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         
         {/* Navigation Breadcrumb */}
-        <div className="mb-6">
+        <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
           >
             <FiArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Home</span>
+            <span>กลับหน้าแรก</span>
           </Link>
         </div>
 
-        {/* Header Section */}
-        <section className="mb-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-sky-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-sky-400">
-              <FiFolder className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Projects &amp; Systems
-              </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                A collection of production platforms, utilities, and developer tools ({projects.length} total)
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Infrastructure & Live Nodes Cards */}
-        <section className="mb-8">
-          <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Active Infrastructure &amp; Workspaces
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <a
-              href="https://clouds.jrkitt.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-slate-700"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sky-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-sky-400">
-                    <FiServer className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 transition group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
-                      Labs Workspace
-                    </h3>
-                    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">clouds.jrkitt.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs text-emerald-700 dark:border-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>online</span>
-                </div>
-              </div>
-              <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-400">
-                Personal cloud compute instance and staging sandbox environment.
-              </p>
-            </a>
-
-            <a
-              href="https://ssm.jrkitt.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-slate-700"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sky-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-sky-400">
-                    <FiActivity className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 transition group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
-                      System Monitoring
-                    </h3>
-                    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">ssm.jrkitt.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs text-emerald-700 dark:border-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>online</span>
-                </div>
-              </div>
-              <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-400">
-                Real-time server analytics, telemetry metrics, and uptime monitoring cluster.
-              </p>
-            </a>
-          </div>
-        </section>
-
-        {/* Search & Category Filter Pills */}
-        <section className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex-1 max-w-md">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search by title, stack, or keyword..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-full border border-slate-200 bg-white py-2 pl-10 pr-12 font-mono text-xs text-slate-800 placeholder-slate-400 shadow-sm transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500 dark:focus:border-sky-400"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-3.5 py-1 font-mono text-xs font-medium transition ${
-                  selectedCategory === cat
-                    ? "bg-slate-900 text-white dark:bg-sky-400 dark:text-slate-950"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-white"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Project Grid */}
-        {loading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center font-mono text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
-            Loading projects...
-          </div>
-        ) : filteredProjects.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
-            <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-              No projects match the current search or filter.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setSelectedCategory("All");
-              }}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-4 py-1.5 font-mono text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-2">
-            {filteredProjects.map((project) => (
-              <div
-                key={project.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-slate-700"
-              >
-                {/* Image Preview */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-200/80 dark:bg-slate-950 dark:border-slate-800">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-102"
-                    loading="lazy"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = "none";
-                    }}
-                  />
-                  
-                  {project.status && (
-                    <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] text-slate-700 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      <span>{project.status}</span>
-                    </div>
-                  )}
-
-                  {project.category && (
-                    <div className="absolute top-3 left-3 rounded-md border border-slate-200/80 bg-white/90 px-2 py-0.5 font-mono text-[10px] text-slate-700 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-300">
-                      {project.category}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition dark:text-white dark:group-hover:text-sky-400">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
-                    {project.link && (
+        {/* Projects Bullet Point List */}
+        <ul className="space-y-5 my-4">
+          {projects.map((project) => (
+            <li key={project.id} className="group">
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-sky-500 dark:text-sky-400 select-none text-base">•</span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    {project.link ? (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-900 bg-slate-900 px-3.5 py-1.5 font-mono text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300"
+                        className="font-bold text-base text-slate-900 hover:text-sky-600 dark:text-white dark:hover:text-sky-400 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
                       >
-                        <span>Live Demo</span>
-                        <FiExternalLink className="h-3.5 w-3.5" />
+                        <span>{project.title}</span>
+                        <FiExternalLink className="h-3.5 w-3.5 opacity-60" />
                       </a>
-                    )}
-
-                    {project.github && (
+                    ) : project.github ? (
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+                        className="font-bold text-base text-slate-900 hover:text-sky-600 dark:text-white dark:hover:text-sky-400 hover:underline underline-offset-4 transition inline-flex items-center gap-1.5"
                       >
-                        <FiGithub className="h-3.5 w-3.5" />
+                        <span>{project.title}</span>
+                        <FiGithub className="h-3.5 w-3.5 opacity-60" />
+                      </a>
+                    ) : (
+                      <span className="font-bold text-base text-slate-900 dark:text-white">
+                        {project.title}
+                      </span>
+                    )}
+
+                    {project.category && (
+                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                        ({project.category})
+                      </span>
+                    )}
+                  </div>
+
+                  {project.description && (
+                    <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {project.description}
+                    </p>
+                  )}
+
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                    {project.tags && project.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                        {project.tags.map((tag) => (
+                          <span key={tag}>#{tag}</span>
+                        ))}
+                      </div>
+                    )}
+
+                    {project.github && project.link && project.github !== project.link && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400 inline-flex items-center gap-1"
+                      >
+                        <FiGithub className="h-3 w-3" />
                         <span>Source</span>
                       </a>
                     )}
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-
-        {/* Configuration Guide Box */}
-        <section className="mt-16 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="flex items-start gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sky-600 dark:border-slate-800 dark:bg-slate-800 dark:text-sky-400">
-              <FiCode className="h-4 w-4" />
-            </div>
-            <div>
-              <h4 className="font-mono text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                Managing Projects via project.json
-              </h4>
-              <p className="mt-1 text-xs text-slate-500 leading-relaxed font-mono dark:text-slate-400">
-                Easily add or update projects in <code className="text-slate-800 bg-slate-100 dark:text-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">public/project.json</code>. Configure <code className="text-sky-600 dark:text-sky-400">title</code>, <code className="text-sky-600 dark:text-sky-400">description</code>, <code className="text-sky-600 dark:text-sky-400">link</code>, <code className="text-sky-600 dark:text-sky-400">github</code>, <code className="text-sky-600 dark:text-sky-400">image</code>, and <code className="text-sky-600 dark:text-sky-400">tags</code>.
-              </p>
-            </div>
-          </div>
-        </section>
+            </li>
+          ))}
+        </ul>
 
       </main>
 
-      <footer className="mx-auto mt-16 w-full max-w-6xl px-4 text-center">
-        <p className="font-mono text-xs text-slate-400 dark:text-slate-600">
-          © 2026 • Kittichai Raksawong • jrkitt.com
+      {/* Footer */}
+      <footer className="mt-16 border-t border-slate-200/60 py-8 px-4 dark:border-slate-800/60 text-center">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          © 2026 Kittichai Raksawong (jrKitt)
         </p>
       </footer>
     </div>

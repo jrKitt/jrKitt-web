@@ -2,103 +2,72 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { FiBookOpen, FiArrowRight, FiCalendar } from "react-icons/fi";
+import { BlogPost } from "@/lib/blog";
 
-interface BlogPost {
-  id: string;
-  title: string;
-  date: string;
-  excerpt: string;
-  content: string;
-  image?: string;
+interface BlogListProps {
+  initialPosts?: BlogPost[];
 }
 
-export default function BlogList() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function BlogList({ initialPosts = [] }: BlogListProps) {
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
 
   useEffect(() => {
-    fetch("/blog.json")
-      .then((res) => res.json())
-      .then((data) => setPosts(data))
-      .catch((err) => console.error("Failed to load blog posts", err))
-      .finally(() => setLoading(false));
+    fetch("/api/posts")
+      .then((res) => {
+        if (!res.ok) throw new Error("API error");
+        return res.json();
+      })
+      .then((data: BlogPost[]) => {
+        try {
+          const localDrafts = localStorage.getItem("jrkitt_published_posts");
+          if (localDrafts) {
+            const parsed: BlogPost[] = JSON.parse(localDrafts);
+            const map = new Map<string, BlogPost>();
+            data.forEach((p) => map.set(p.id, p));
+            parsed.forEach((p) => map.set(p.id, p));
+            setPosts(Array.from(map.values()));
+            return;
+          }
+        } catch (_) {}
+        setPosts(data);
+      })
+      .catch(() => {
+        fetch("/blog.json")
+          .then((res) => res.json())
+          .then((data) => setPosts(data))
+          .catch((err) => console.error("Failed to load blog posts", err));
+      });
   }, []);
 
-  if (loading) {
+  if (posts.length === 0) {
     return (
-      <section className="space-y-4">
-        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400">
-          <FiBookOpen className="h-4 w-4" />
-          <span>Articles &amp; Notes</span>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500 font-mono text-xs dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
-          Loading articles...
-        </div>
-      </section>
+      <div className="py-4 text-xs text-slate-400 font-mono">
+        ยังไม่มีบทความ
+      </div>
     );
   }
 
-  if (!posts.length) {
-    return null;
-  }
-
   return (
-    <section className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-sky-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-sky-400">
-            <FiBookOpen className="h-5 w-5" />
+    <ul className="space-y-3.5 my-2">
+      {posts.map((post) => (
+        <li
+          key={post.id}
+          className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-sm sm:text-base"
+        >
+          <div className="flex items-baseline gap-2.5 min-w-0">
+            <span className="text-sky-500 dark:text-sky-400 select-none text-base">•</span>
+            <Link
+              href={`/blog/${post.id}`}
+              className="font-medium text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400 hover:underline underline-offset-4 transition"
+            >
+              {post.title}
+            </Link>
           </div>
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Articles &amp; Experience
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Technical insights, hackathon recaps, and engineering logs
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        {posts.map((post) => (
-          <Link
-            key={post.id}
-            href={`/blog/${post.id}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-slate-700"
-          >
-            {post.image && (
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 border-b border-slate-200/80 dark:bg-slate-950 dark:border-slate-800">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-102"
-                />
-              </div>
-            )}
-            <div className="flex flex-1 flex-col p-6">
-              <div className="flex items-center gap-2 font-mono text-xs text-sky-600 dark:text-sky-400 mb-2">
-                <FiCalendar className="h-3.5 w-3.5" />
-                <span>{post.date}</span>
-              </div>
-              
-              <h3 className="line-clamp-2 text-base font-bold text-slate-900 group-hover:text-sky-600 transition dark:text-white dark:group-hover:text-sky-400">
-                {post.title}
-              </h3>
-              
-              <p className="mt-2 line-clamp-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                {post.excerpt}
-              </p>
-
-              <div className="mt-auto pt-5 flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
-                <span>Read Story</span>
-                <FiArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
+          <span className="text-xs text-slate-400 dark:text-slate-500 font-mono shrink-0 pl-5 sm:pl-3">
+            {post.date}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
