@@ -198,15 +198,31 @@ export default function BlogPostPage() {
 
         {/* Author Card Footer */}
         <div className="mt-10 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-4">
-          <img
-            src="https://github.com/jrKitt.png"
-            alt="Kittichai Raksawong"
-            className="h-14 w-14 rounded-full border border-slate-200 object-cover"
-          />
+          <a
+            href="https://github.com/jrKitt"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub: @jrKitt"
+            className="group shrink-0"
+          >
+            <img
+              src="https://github.com/jrKitt.png"
+              alt="Kittichai Raksawong"
+              className="h-14 w-14 rounded-full border border-slate-200 object-cover transition group-hover:border-sky-500 group-hover:scale-105"
+            />
+          </a>
           <div className="flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <span className="font-bold text-slate-900">Kittichai Raksawong</span>
-              <span className="font-mono text-xs text-sky-600">@jrKitt</span>
+              <a
+                href="https://github.com/jrKitt"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub: @jrKitt"
+                className="font-mono text-xs text-sky-600 hover:text-sky-700 hover:underline transition"
+              >
+                @jrKitt
+              </a>
             </div>
             <p className="mt-1 text-xs text-slate-600">
               เขียนและบันทึกโดย jrKitt | Full Stack Developer

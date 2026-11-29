@@ -27,18 +27,32 @@ export default async function Home() {
         
         {/* Profile Header (Minimal & Clean) */}
         <div className="flex items-center gap-4 sm:gap-5 mb-8 pb-6 border-b border-slate-200/80">
-          <img
-            src="https://github.com/jrKitt.png"
-            alt="Kittichai Raksawong (jrKitt)"
-            className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-2 border-slate-200 bg-slate-100 object-cover shrink-0"
-          />
+          <a
+            href="https://github.com/jrKitt"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub: @jrKitt"
+            className="group shrink-0"
+          >
+            <img
+              src="https://github.com/jrKitt.png"
+              alt="Kittichai Raksawong (jrKitt)"
+              className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-2 border-slate-200 bg-slate-100 object-cover transition group-hover:border-sky-500 group-hover:scale-105"
+            />
+          </a>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
               Kittichai Raksawong
             </h1>
-            <p className="font-mono text-sm font-semibold text-sky-600">
+            <a
+              href="https://github.com/jrKitt"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub: @jrKitt"
+              className="inline-block font-mono text-sm font-semibold text-sky-600 hover:text-sky-700 hover:underline underline-offset-4 transition"
+            >
               @jrKitt
-            </p>
+            </a>
           </div>
         </div>
 
