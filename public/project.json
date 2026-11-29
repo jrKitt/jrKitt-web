@@ -1,5 +1,41 @@
 [
   {
+    "id": "kku-driving-detection",
+    "title": "KKU Driving Detection — Traffic Violation Vision System",
+    "description": "ระบบตรวจจับการละเมิดกฎจราจรแบบเรียลไทม์ด้วย Computer Vision สำหรับการสาธิตและประเมินผลเชิงปฏิบัติการของกรมการขนส่งทางบก (Department of Land Transport) พัฒนาด้วย Python & Flask เว็บแอปพลิเคชัน มีฟังก์ชัน Motion Detection, การจำแนกประเภทการละเมิด (Violation Classification), บันทึกหลักฐานภาพแบบเรียลไทม์ และแดชบอร์ดตรวจสอบผลสำหรับผู้บริหาร",
+    "link": "https://github.com/jrKitt/kku-driving-detection",
+    "github": "https://github.com/jrKitt/kku-driving-detection",
+    "image": "/detection.png",
+    "tags": ["Python", "Flask", "Computer Vision", "Traffic Detection", "Real-Time AI"],
+    "category": "Computer Vision & AI",
+    "status": "Completed",
+    "featured": true
+  },
+  {
+    "id": "shellix",
+    "title": "Shellix — A Lightweight Unix Shell for Linux",
+    "description": "Graphical Unix shell น้ำหนักเบาสำหรับ Linux ที่พัฒนาด้วยภาษา C และ GTK4 ผสานระหว่าง Modern Terminal GUI และแก่นสถาปัตยกรรมระบบปฏิบัติการ (Operating Systems): Process Management (fork, execvp, waitpid), Inter-Process Communication (pipe), File I/O Redirection (file descriptors 0, 1, 2) และ Signal Handling (SIGINT, SIGCHLD, SIGTERM)",
+    "link": "https://github.com/jrKitt/Shellix",
+    "github": "https://github.com/jrKitt/Shellix",
+    "image": "/terminal.png",
+    "tags": ["C", "GTK4", "Linux", "POSIX", "Operating Systems", "Systems Programming"],
+    "category": "Systems & OS",
+    "status": "In Development",
+    "featured": true
+  },
+  {
+    "id": "easydorm",
+    "title": "EasyDorm — Dormitory Management System",
+    "description": "ระบบบริหารจัดการหอพักผ่านเว็บแอปพลิเคชัน ศึกษาและพัฒนาขึ้นเพื่อแก้ปัญหาการจัดการเอกสารที่ซ้ำซ้อนและสูญหาย รองรับ 2 บทบาทหลัก: Admin (จัดการห้องพัก, ข้อมูลผู้เช่า, ค่าน้ำ-ค่าไฟ, ตรวจสอบสลิปการชำระเงิน, จัดการแจ้งซ่อม และประกาศข่าวสาร) และ Tenant (ตรวจสอบห้องพักและค่าใช้จ่าย, แนบสลิปชำระเงิน, แจ้งซ่อมพร้อมแนบรูปภาพ และติดตามสถานะแบบเรียลไทม์)",
+    "link": "https://github.com/jrKitt/EasyDorm",
+    "github": "https://github.com/jrKitt/EasyDorm",
+    "image": "/preview-easydorm.png",
+    "tags": ["Web Application", "Information System", "SDLC", "Full-Stack", "Management System"],
+    "category": "Management System",
+    "status": "Completed",
+    "featured": true
+  },
+  {
     "id": "dlt-queue",
     "title": "DLT Khon Kaen Queue System",
     "description": "End-to-end real-time queue management system for the Department of Land Transport. Features citizen online booking, QR code on-site check-in, live queue status broadcasting via WebSockets, and administrative control panels.",
@@ -91,6 +127,18 @@
     "github": "https://github.com/jrKitt",
     "image": "/EDS.png",
     "tags": ["PHP", "MySQL", "Laravel", "Tailwind CSS"],
+    "category": "Management System",
+    "status": "Completed",
+    "featured": false
+  },
+  {
+    "id": "attendance-recording-system",
+    "title": "Attendance Recording System (IT NETWORK Internship)",
+    "description": "ระบบบันทึกเวลาทำงานและจัดการการลงเวลาของพนักงาน พัฒนาระหว่างการฝึกงานที่บริษัท IT NETWORK (2023) รองรับการ Check-in/Check-out แบบเรียลไทม์, ระบบยื่นและอนุมัติการลางาน (Leave Management), คำนวณชั่วโมงทำงานและล่วงเวลา (Overtime) อัตโนมัติ, พร้อมระบบสร้างรายงานและส่งออกข้อมูล Excel/PDF สำหรับฝ่ายบุคคล (HR)",
+    "link": "https://github.com/jrKitt/AttendanceRecordingSystem",
+    "github": "https://github.com/jrKitt/AttendanceRecordingSystem",
+    "image": "/attendance.png",
+    "tags": ["PHP", "MySQL", "Bootstrap", "JavaScript", "HR System", "Internship"],
     "category": "Management System",
     "status": "Completed",
     "featured": false
