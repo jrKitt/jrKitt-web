@@ -404,14 +404,14 @@ function WriteStudioContent() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              className="flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
             >
               <FiArrowLeft className="h-4 w-4" />
               <span>หน้าแรก</span>
             </Link>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
-            <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-              <FiEdit3 className="text-sky-600 dark:text-sky-400" />
+            <span className="text-slate-300">|</span>
+            <span className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+              <FiEdit3 className="text-sky-600" />
               <span>Studio เขียนบล็อก</span>
             </span>
           </div>
@@ -422,9 +422,9 @@ function WriteStudioContent() {
               type="button"
               onClick={() => handleSave(false)}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition hover:border-slate-300 hover:text-slate-900 cursor-pointer"
             >
-              <FiSave className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+              <FiSave className="h-3.5 w-3.5 text-sky-600" />
               <span>{isSaving ? "กำลังบันทึก..." : "บันทึก"}</span>
             </button>
 
@@ -432,7 +432,7 @@ function WriteStudioContent() {
               type="button"
               onClick={() => handleSave(true)}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 cursor-pointer"
               title="บันทึกและส่งไปยัง GitHub เพื่อ Auto-Deploy"
             >
               <FiGithub className="h-3.5 w-3.5" />
@@ -442,7 +442,7 @@ function WriteStudioContent() {
             <button
               type="button"
               onClick={handleLogout}
-              className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="p-1.5 text-slate-400 hover:text-slate-600"
               title="ออกจากระบบ Studio"
             >
               <FiLock className="h-4 w-4" />
@@ -459,10 +459,10 @@ function WriteStudioContent() {
           <div
             className={`mb-6 flex items-center justify-between rounded-xl p-3.5 text-xs ${
               statusMessage.type === "success"
-                ? "bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60"
+                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                 : statusMessage.type === "error"
-                ? "bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60"
-                : "bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60"
+                ? "bg-rose-50 text-rose-800 border border-rose-200"
+                : "bg-sky-50 text-sky-800 border border-sky-200"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -480,14 +480,14 @@ function WriteStudioContent() {
         )}
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1 border-b border-slate-200/80 pb-2 mb-6 dark:border-slate-800/80 overflow-x-auto">
+        <div className="flex items-center gap-1 border-b border-slate-200/80 pb-2 mb-6 overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab("write")}
             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               activeTab === "write"
-                ? "bg-sky-500/10 text-sky-600 font-semibold dark:bg-sky-400/10 dark:text-sky-400"
-                : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                ? "bg-sky-500/10 text-sky-600 font-semibold"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <FiEdit3 className="h-3.5 w-3.5" />
@@ -499,8 +499,8 @@ function WriteStudioContent() {
             onClick={() => setActiveTab("preview")}
             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               activeTab === "preview"
-                ? "bg-sky-500/10 text-sky-600 font-semibold dark:bg-sky-400/10 dark:text-sky-400"
-                : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                ? "bg-sky-500/10 text-sky-600 font-semibold"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <FiEye className="h-3.5 w-3.5" />
@@ -512,8 +512,8 @@ function WriteStudioContent() {
             onClick={() => setActiveTab("manage")}
             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               activeTab === "manage"
-                ? "bg-sky-500/10 text-sky-600 font-semibold dark:bg-sky-400/10 dark:text-sky-400"
-                : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                ? "bg-sky-500/10 text-sky-600 font-semibold"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <FiList className="h-3.5 w-3.5" />
@@ -525,8 +525,8 @@ function WriteStudioContent() {
             onClick={() => setActiveTab("settings")}
             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               activeTab === "settings"
-                ? "bg-sky-500/10 text-sky-600 font-semibold dark:bg-sky-400/10 dark:text-sky-400"
-                : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                ? "bg-sky-500/10 text-sky-600 font-semibold"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <FiSettings className="h-3.5 w-3.5" />
@@ -540,7 +540,7 @@ function WriteStudioContent() {
             {/* Title & Slug */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   หัวข้อบทความ (Title) *
                 </label>
                 <input
@@ -548,12 +548,12 @@ function WriteStudioContent() {
                   value={title}
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder="เช่น ประสบการณ์แข่ง Hackathon 2026..."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 font-bold focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-900 font-bold focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   URL Slug (ID)
                 </label>
                 <input
@@ -561,7 +561,7 @@ function WriteStudioContent() {
                   value={id}
                   onChange={(e) => setId(e.target.value)}
                   placeholder="slug-of-article"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 font-mono text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 font-mono text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -569,7 +569,7 @@ function WriteStudioContent() {
             {/* Category, Date & Tags */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   หมวดหมู่ (Category)
                 </label>
                 <input
@@ -577,12 +577,12 @@ function WriteStudioContent() {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="เช่น Web Development, Hackathon, Life"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   วันที่ (Date)
                 </label>
                 <input
@@ -590,12 +590,12 @@ function WriteStudioContent() {
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   placeholder="เช่น 29 พ.ย. 2026"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   แท็ก (Tags, คั่นด้วยจุลภาค)
                 </label>
                 <input
@@ -603,7 +603,7 @@ function WriteStudioContent() {
                   value={tagsInput}
                   onChange={(e) => setTagsInput(e.target.value)}
                   placeholder="Next.js, TypeScript, API"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -611,7 +611,7 @@ function WriteStudioContent() {
             {/* Excerpt & Cover Image */}
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   คำอธิบายสั้นๆ (Excerpt / Summary)
                 </label>
                 <textarea
@@ -619,12 +619,12 @@ function WriteStudioContent() {
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
                   placeholder="สรุปย่อสั้นๆ สำหรับแสดงบนการ์ดหน้าแรก..."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   รูปภาพปก (Cover Image URL / Path)
                 </label>
                 <input
@@ -632,7 +632,7 @@ function WriteStudioContent() {
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
                   placeholder="/Hackathon.jpg หรือ https://..."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
                 <span className="text-[11px] text-slate-400 mt-1 block">
                   ตัวอย่างที่มีในเว็บ: <code>/Hackathon.jpg</code>, <code>/SMOWEB.jpg</code>
@@ -641,70 +641,70 @@ function WriteStudioContent() {
             </div>
 
             {/* Markdown Toolbar */}
-            <div className="flex flex-wrap items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-slate-50 p-2 dark:border-slate-800 dark:bg-slate-900/60">
-              <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mr-2">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-slate-50 p-2">
+              <span className="text-[11px] font-semibold text-slate-400 mr-2">
                 ฟอร์แมต:
               </span>
               <button
                 type="button"
                 onClick={() => insertText("## ")}
-                className="rounded px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200"
               >
                 H2
               </button>
               <button
                 type="button"
                 onClick={() => insertText("### ")}
-                className="rounded px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200"
               >
                 H3
               </button>
               <button
                 type="button"
                 onClick={() => insertText("**", "**")}
-                className="rounded px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200"
               >
                 B
               </button>
               <button
                 type="button"
                 onClick={() => insertText("*", "*")}
-                className="rounded px-2 py-1 text-xs italic text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs italic text-slate-700 hover:bg-slate-200"
               >
                 I
               </button>
               <button
                 type="button"
                 onClick={() => insertText("[ข้อความลิงก์](https://...)")}
-                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200"
               >
                 Link
               </button>
               <button
                 type="button"
                 onClick={() => insertText("![คำอธิบายภาพ](https://...)")}
-                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200"
               >
                 Image
               </button>
               <button
                 type="button"
                 onClick={() => insertText("> ")}
-                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200"
               >
                 Quote
               </button>
               <button
                 type="button"
                 onClick={() => insertText("```ts\n// โค้ดของคุณ\n```\n")}
-                className="rounded px-2 py-1 text-xs font-mono text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs font-mono text-slate-700 hover:bg-slate-200"
               >
                 Code
               </button>
               <button
                 type="button"
                 onClick={() => insertText("- ")}
-                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded px-2 py-1 text-xs text-slate-700 hover:bg-slate-200"
               >
                 List
               </button>
@@ -723,17 +723,17 @@ function WriteStudioContent() {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="เขียนเนื้อหาบทความด้วย Markdown รองรับภาษาไทย ฟอนต์ Lomaputta เต็มรูปแบบ..."
-                className="w-full rounded-b-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900/60 dark:text-white"
+                className="w-full rounded-b-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-900 focus:border-sky-500 focus:outline-none"
                 style={{ fontFamily: "var(--font-lomaputta), 'Lomaputta', sans-serif" }}
               />
             </div>
 
             {/* Bottom Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/80">
               <button
                 type="button"
                 onClick={resetForm}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100"
               >
                 <FiPlus className="h-3.5 w-3.5" />
                 <span>ล้างฟอร์ม / เขียนบทความใหม่</span>
@@ -743,7 +743,7 @@ function WriteStudioContent() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("preview")}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 shadow-xs hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 shadow-xs hover:border-slate-300"
                 >
                   <FiEye className="h-3.5 w-3.5" />
                   <span>ดูพรีวิวบทความ</span>
@@ -753,7 +753,7 @@ function WriteStudioContent() {
                   type="button"
                   onClick={() => handleSave(true)}
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-slate-800"
                 >
                   <FiGithub className="h-3.5 w-3.5" />
                   <span>{isSaving ? "กำลังบันทึก..." : "เผยแพร่ทันที"}</span>
@@ -766,9 +766,9 @@ function WriteStudioContent() {
         {/* TAB 2: LIVE PREVIEW */}
         {activeTab === "preview" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs dark:border-slate-800 dark:bg-slate-900/50">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
-                <span className="rounded-md border border-sky-500/30 bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-600 dark:border-sky-400/30 dark:bg-sky-950/40 dark:text-sky-400">
+                <span className="rounded-md border border-sky-500/30 bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-600">
                   {category || "ทั่วไป"}
                 </span>
                 <span className="flex items-center gap-1">
@@ -781,23 +781,23 @@ function WriteStudioContent() {
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white mb-4">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 mb-4">
                 {title || "(ยังไม่ได้ตั้งชื่อบทความ)"}
               </h1>
 
               {excerpt && (
-                <p className="text-sm italic text-slate-600 border-l-2 border-sky-500 pl-3 mb-6 dark:text-slate-400">
+                <p className="text-sm italic text-slate-600 border-l-2 border-sky-500 pl-3 mb-6">
                   {excerpt}
                 </p>
               )}
 
               {image && (
-                <div className="aspect-video w-full overflow-hidden rounded-xl bg-slate-100 mb-6 dark:bg-slate-950">
+                <div className="aspect-video w-full overflow-hidden rounded-xl bg-slate-100 mb-6">
                   <img src={image} alt={title} className="h-full w-full object-cover" />
                 </div>
               )}
 
-              <article className="prose-custom pt-4 border-t border-slate-100 dark:border-slate-800">
+              <article className="prose-custom pt-4 border-t border-slate-100">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {content || "*ยังไม่มีเนื้อหาข้อความ ลองพิมพ์ในแท็บแก้ไขข้อความได้เลย*"}
                 </ReactMarkdown>
@@ -808,7 +808,7 @@ function WriteStudioContent() {
               <button
                 type="button"
                 onClick={() => setActiveTab("write")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-500/10 px-5 py-2 text-xs font-semibold text-sky-600 hover:bg-sky-500/20 dark:text-sky-400"
+                className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-500/10 px-5 py-2 text-xs font-semibold text-sky-600 hover:bg-sky-500/20"
               >
                 <FiEdit3 className="h-3.5 w-3.5" />
                 <span>กลับไปแก้ไขเนื้อหา</span>
@@ -821,13 +821,13 @@ function WriteStudioContent() {
         {activeTab === "manage" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-slate-900">
                 บทความทั้งหมดในระบบ ({existingPosts.length})
               </h2>
               <button
                 type="button"
                 onClick={resetForm}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-sky-400 dark:text-slate-950"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
               >
                 <FiPlus className="h-3.5 w-3.5" />
                 <span>เขียนบทความใหม่</span>
@@ -838,11 +838,11 @@ function WriteStudioContent() {
               {existingPosts.map((p) => (
                 <div
                   key={p.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs"
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
-                      <span className="font-semibold text-sky-600 dark:text-sky-400">
+                    <div className="flex items-center gap-2 text-[11px] text-slate-500 mb-1">
+                      <span className="font-semibold text-sky-600">
                         {p.category || "บทความ"}
                       </span>
                       <span>•</span>
@@ -850,7 +850,7 @@ function WriteStudioContent() {
                       <span>•</span>
                       <span className="font-mono text-[10px] text-slate-400">/{p.id}</span>
                     </div>
-                    <h3 className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 className="truncate text-sm font-bold text-slate-900">
                       {p.title}
                     </h3>
                   </div>
@@ -859,7 +859,7 @@ function WriteStudioContent() {
                     <Link
                       href={`/blog/${p.id}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900"
                     >
                       <FiEye className="h-3 w-3" />
                       <span>เปิดอ่าน</span>
@@ -878,7 +878,7 @@ function WriteStudioContent() {
                         setContent(p.content);
                         setActiveTab("write");
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-sky-500/30 bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-600 hover:bg-sky-100 dark:border-sky-400/30 dark:bg-sky-950/40 dark:text-sky-400"
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-500/30 bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-600 hover:bg-sky-100"
                     >
                       <FiEdit3 className="h-3 w-3" />
                       <span>แก้ไข</span>
@@ -887,7 +887,7 @@ function WriteStudioContent() {
                     <button
                       type="button"
                       onClick={() => handleDelete(p.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-400"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-100"
                       title="ลบบทความ"
                     >
                       <FiTrash2 className="h-3 w-3" />
@@ -902,18 +902,18 @@ function WriteStudioContent() {
         {/* TAB 4: SETTINGS & GITHUB SYNC */}
         {activeTab === "settings" && (
           <div className="max-w-2xl space-y-6">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                <FiGithub className="h-5 w-5 text-sky-600 dark:text-sky-400" />
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <h2 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <FiGithub className="h-5 w-5 text-sky-600" />
                 <span>ตั้งค่า GitHub Sync (สำหรับ Deploy อัตโนมัติทุกที่ทุกเวลา)</span>
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 เมื่อโฮสต์เว็บบน Vercel หรือ Cloud ระบบไฟล์จะเป็นแบบ Serverless Read-Only หากคุณต้องการเขียนบทความจากโทรศัพท์มือถือ หรืออุปกรณ์อื่น เพียงระบุ <strong>GitHub Personal Access Token</strong> ไว้ เมื่อกด <em>เผยแพร่ (Publish)</em> ระบบจะ Commit และ Push เข้า GitHub Repository ของคุณทันที ทำให้ Vercel ทำการ Redeploy ขึ้นเว็บจริงอัตโนมัติ!
               </p>
 
               <div className="mt-5 space-y-3.5">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     GitHub Personal Access Token (PAT)
                   </label>
                   <input
@@ -924,7 +924,7 @@ function WriteStudioContent() {
                       localStorage.setItem("jrkitt_gh_token", e.target.value);
                     }}
                     placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
                   />
                   <span className="text-[11px] text-slate-400 mt-1 block">
                     สร้าง Token ได้ที่ GitHub Settings → Developer settings → Personal access tokens (สิทธิ์ <code>repo</code>)
@@ -933,7 +933,7 @@ function WriteStudioContent() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       GitHub Owner (Username)
                     </label>
                     <input
@@ -943,12 +943,12 @@ function WriteStudioContent() {
                         setGithubOwner(e.target.value);
                         localStorage.setItem("jrkitt_gh_owner", e.target.value);
                       }}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
                       GitHub Repository Name
                     </label>
                     <input
@@ -958,7 +958,7 @@ function WriteStudioContent() {
                         setGithubRepo(e.target.value);
                         localStorage.setItem("jrkitt_gh_repo", e.target.value);
                       }}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>

@@ -66,16 +66,6 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
-          {/* Write Blog button (Anytime Anywhere) */}
-          <Link
-            href="/write"
-            className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-600 transition hover:bg-sky-100"
-            title="เขียนบล็อกใหม่ (เขียนได้ทุกที่ทุกเวลา)"
-          >
-            <FiEdit3 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">เขียนบล็อก</span>
-          </Link>
-
           {/* Webring Icon */}
           <a
             href="https://webring.wonderful.software#jrkitt.com"
@@ -133,14 +123,6 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/write"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-sky-600 hover:bg-sky-50"
-            >
-              <FiEdit3 className="h-4 w-4" />
-              <span>เขียนบล็อก (Write Post)</span>
-            </Link>
             <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-3">
               <a
                 href="/cv.html"
